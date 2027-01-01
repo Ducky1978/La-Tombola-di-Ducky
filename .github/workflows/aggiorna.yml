@@ -1,0 +1,24 @@
+name: Aggiorna
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/aggiorna.yml]
+permissions:
+  contents: write
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prendi e controlla
+        run: |
+          curl -fsSL -O "$R/La.Tombola.di.Moricone.exe"
+          echo "aeba13d3abae5afd23a8264b9b4d52a60e42284602fcff7954503ab9ddd380b6  La.Tombola.di.Moricone.exe" | sha256sum -c -
+          curl -fsSL -O "$R/La.Tombola.di.Moricone.apk"
+          echo "eaebcc6f5fa09641c5d0bf43a761939db2f3811a814b06ea82130c89522cfbf4  La.Tombola.di.Moricone.apk" | sha256sum -c -
+      - name: Pubblica
+        run: |
+          gh release create v1.1 La.Tombola.di.Moricone.exe La.Tombola.di.Moricone.apk --target main --title "La Tombola di Ducky" --notes "" --latest
